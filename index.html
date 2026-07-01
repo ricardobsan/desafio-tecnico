@@ -10,74 +10,80 @@
 </head>
 
 <body>
-    <header>
-        <h1>Desafio Técnico</h1>
-    </header>
+    <div class="container">
+        <header>
+            <h1>Desafio Técnico</h1>
+        </header>
 
-    <nav>
-        <button id="btnSalary">Salário</button>
-        <button id="btnSequence">Sequência</button>
-        <button id="btnFibonacci">Fibonacci</button>
-    </nav>
-    <main>
-        <!-- Salario -->
-        <section id="salary" hidden>
-            <form id="salaryForm">
-                <div>
-                    <label for="hourlyRate">Valor da hora trabalhada (R$):</label>
-                    <input type="number" id="hourlyRate" min="0" step="0.01" required />
+        <nav class="btnTop">
+            <button id="btnSalary">SALÁRIO</button>
+            <button id="btnSequence">SEQUÊNCIA</button>
+            <button id="btnFibonacci">FIBONACCI</button>
+        </nav>
+        <main>
+            <!-- Salario -->
+            <section id="salary">
+                <form id="salaryForm">
+                    <div>
+                        <label for="hourlyRate">Valor da hora trabalhada (R$):</label>
+                        <input type="number" id="hourlyRate" min="0" step="0.01" placeholder="Digite o valor da hora" required />
+                    </div>
+                    <div>
+                        <label for="workedHours">Quantidade de horas trabalhada:</label>
+                        <input type="number" id="workedHours" min="0" step="0.01" placeholder="Digite a quantidade de horas" required />
+                    </div>
+                    <div>
+                        <label for="numberOfChildren">Quantidade de filhos menores de 14 anos:</label>
+                        <input type="number" id="numberOfChildren" min="0" max="100" placeholder="Digite a quantidade de filhos" required />
+                    </div>
+                    <button type="submit" id="calcSalary">Calcular Salário</button>
+                </form>
+                <div class="contentResp">
+                    <div id="respGrossSalary"></div>
+                    <div id="respFamilyAllowance"></div>
+                    <div id="respNetSalary"></div>
                 </div>
+            </section>
+
+
+            <!-- Sequencia-->
+            <section id="sequence" hidden>
                 <div>
-                    <label for="workedHours">Quantidade de horas trabalhada:</label>
-                    <input type="number" id="workedHours" min="0" step="0.01" required />
+                    <button onclick="addSequence()">Gerar Sequência</button>
                 </div>
-                <div>
-                    <label for="numberOfChildren">Quantidade de filhos menores de 14 anos:</label>
-                    <input type="number" id="numberOfChildren" min="0" max="100" required />
+                <div class="contentResp">
+                    <div id="numberList"></div>
+                    <div id="smallestNumber"></div>
+                    <div id="largestNumber"></div>
                 </div>
-                <button type="submit" id="calcSalary">Calcular Salário</button>
-            </form>
 
-            <div id="respGrossSalary"></div>
-            <div id="respFamilyAllowance"></div>
-            <div id="respNetSalary"></div>
-        </section>
+            </section>
 
-
-        <!-- Sequencia-->
-        <section id="sequence" hidden>
-            <div>
-                <button onclick="addSequence()">Gerar Sequência</button>
-            </div>
-
-            <div id="numberList"></div>
-            <div id="smallestNumber"></div>
-            <div id="largestNumber"></div>
-
-        </section>
-
-        <!-- Fibonacci -->
-        <section id="fibonacci" hidden>
-            <form id="fiboForm">
-                <div>
-                    <label for="fiboNumber">Quantos termos da sequência de Fibonacci deseja gerar?</label>
-                    <input type="number" id="fiboNumber" min="1" step="1" required />
+            <!-- Fibonacci -->
+            <section id="fibonacci" hidden>
+                <form id="fiboForm">
+                    <div>
+                        <label for="fiboNumber">Quantos termos da sequência de Fibonacci deseja gerar?</label>
+                        <input type="number" id="fiboNumber" min="1" step="1" placeholder="Digite o valor de N" required />
+                    </div>
+                </form>
+                <button onclick="addFibonacci()">Gerar Fibonacci</button>
+                <div class="contentResp">
+                    <div id="respFibo"></div>
+                    <div id="fiboTrue"></div>
                 </div>
-            </form>    
-            <button onclick="addFibonacci()">Gerar Fibonacci</button>
-            <div id="respFibo"></div>
-            <div id="fiboTrue"></div>
-        </section>
-    </main>
+            </section>
+        </main>
 
-    <footer class="footer">
-        <p>© <span id="ano"></span> - Desenvolvido por Ricardo Santos</p>
-    </footer>
+        <footer class="footer">
+            <p>© <span id="year"></span> - Desenvolvido por Ricardo Santos</p>
+        </footer>
 
-    <script src="/script.js"></script>
-    <script src="/js//salario.js"></script>
-    <script src="/js/sequencia.js"></script>
-    <script src="/js/fibonacci.js"></script>
+        <script src="/script.js"></script>
+        <script src="/js//salario.js"></script>
+        <script src="/js/sequencia.js"></script>
+        <script src="/js/fibonacci.js"></script>
+    </div>
 </body>
 
 </html>

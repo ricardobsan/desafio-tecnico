@@ -24,4 +24,4 @@ document.getElementById("btnFibonacci").addEventListener("click", () => {
 });
 
 
-document.getElementById('ano').textContent = new Date().getFullYear();
+document.getElementById('year').textContent = new Date().getFullYear();
